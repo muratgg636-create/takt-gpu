@@ -5,353 +5,847 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SKYFL — Открой мир</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-:root{
-  --blue:#b9dcf2;
-  --blue-dark:#2878aa;
-  --ink:#17364b;
-  --muted:#71899a;
-  --red:#e34c4c;
-  --paper:#fff;
-  --soft:#f3f8fb;
+<style>
+:root {
+  --blue:#55a9ee;
+  --dark-blue:#1769ad;
+  --red:#f04444;
+  --ink:#172b40;
+  --muted:#75879a;
+  --white:#fff;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{
- position:absolute;z-index:10;top:0;left:0;width:100%;
- padding:23px 6%;display:flex;justify-content:space-between;align-items:center;
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family:'Manrope',sans-serif;
+  background:#f4f8fc;
+  color:var(--ink);
+  overflow-x:hidden;
 }
-.logo{font-size:25px;font-weight:800;letter-spacing:2px;color:#226b99}
-.menu-button{
- width:46px;height:46px;border:0;border-radius:50%;
- background:#ffffffb8;color:#23658d;font-size:23px;
+
+button,input,select { font:inherit; }
+button { cursor:pointer; border:0; }
+
+.site {
+  max-width:1440px;
+  margin:auto;
+  padding:22px;
 }
-.menu{
- position:fixed;z-index:30;inset:0;background:#eff8fd;
- display:flex;flex-direction:column;justify-content:center;align-items:center;
- gap:24px;transform:translateY(-105%);transition:.65s cubic-bezier(.7,0,.2,1)
+
+.hero {
+  min-height:690px;
+  border-radius:28px;
+  overflow:hidden;
+  position:relative;
+  color:white;
+  padding:30px 5.5% 34px;
+  background:
+    linear-gradient(180deg,rgba(49,145,220,.94),rgba(120,190,239,.86) 55%,rgba(221,242,255,.97)),
+    url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85') center/cover;
+  box-shadow:0 20px 60px rgba(42,112,166,.14);
 }
-.menu.open{transform:translateY(0)}
-.menu a{font-size:clamp(28px,5vw,48px);font-weight:700;color:var(--ink);text-decoration:none}
-.menu a:hover{color:var(--blue-dark)}
-.close-menu{position:absolute;right:6%;top:24px;border:0;background:none;font-size:35px;color:var(--ink)}
-.page{display:none;animation:pageIn .65s ease both}
-.page.active{display:block}
-@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.hero{
- min-height:650px;padding:145px 8% 100px;
- background:linear-gradient(180deg,#b9dcf2 0%,#d7eafa 55%,#f5faff 100%);
- position:relative;overflow:hidden;
+
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(32,112,180,.28),transparent 80%);
+  pointer-events:none;
 }
-.hero-content{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:40px}
-.hero h1{font-size:clamp(55px,8vw,100px);line-height:.95;letter-spacing:-5px;margin:0 0 25px;color:#205d83}
-.hero p{font-size:clamp(17px,2vw,22px);line-height:1.6;color:#416f8e;max-width:430px;margin:0}
-.hero-plane{width:100%;max-width:490px;justify-self:end;filter:drop-shadow(0 22px 18px #3a75932c);animation:float 5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(1deg)}}
-.hero-bottom{
- position:absolute;bottom:-1px;left:0;width:100%;height:100px;
- background:#fff;clip-path:ellipse(75% 100% at 50% 100%);
+
+.nav {
+  position:relative;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
-.section{max-width:1160px;margin:auto;padding:75px 6%}
-.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-dark);font-weight:800}
-h2{font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px;margin:12px 0 14px}
-.lead{color:var(--muted);line-height:1.7}
-.search-panel{
- position:relative;z-index:2;margin:-12px auto 0;max-width:1100px;
- background:#fff;padding:27px;border:1px solid #e8f0f5;
- box-shadow:0 18px 55px #234d6710;border-radius:18px;
+
+.logo {
+  color:white;
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:2px;
+  cursor:pointer;
 }
-.search-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.field label{display:block;font-size:12px;color:#8296a4;margin-bottom:8px}
-.field input,.field select{
- width:100%;height:49px;border:1px solid #e0eaf0;border-radius:9px;
- padding:0 13px;background:#fbfdff;color:var(--ink);outline:none;
+
+.logo span { color:#ff5959; }
+
+.nav-links {
+  display:flex;
+  gap:32px;
+  align-items:center;
 }
-.field input:focus,.field select:focus{border-color:#75b5dc}
-.search-actions{display:flex;justify-content:flex-end;margin-top:17px}
-.red-button{
- background:var(--red);color:white;border:0;border-radius:9px;
- padding:15px 25px;font-weight:700;transition:.25s;
+
+.nav-links button {
+  background:transparent;
+  color:white;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.2s;
 }
-.red-button:hover{background:#c83c3c;transform:translateY(-2px)}
-.white-button{background:white;color:var(--ink);border:1px solid #dfeaf1;border-radius:9px;padding:13px 20px}
-.destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
-.destination{position:relative;overflow:hidden;border-radius:14px;min-height:270px;background:#e8f3fa}
-.destination img{width:100%;height:270px;object-fit:cover;transition:transform .7s}
-.destination:hover img{transform:scale(1.06)}
-.destination-info{position:absolute;bottom:0;left:0;right:0;padding:40px 18px 18px;color:white;background:linear-gradient(transparent,#071c2bbd)}
-.destination-info h3{margin:0 0 5px;font-size:22px}
-.destination-info p{margin:0;font-size:13px}
-.page-heading{padding:145px 8% 65px;background:linear-gradient(135deg,#d9effc,#f4faff)}
-.page-heading h1{font-size:clamp(43px,7vw,72px);letter-spacing:-3px;margin:12px 0}
-.offers{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:32px}
-.offer{border:1px solid #e9f0f4;border-radius:15px;overflow:hidden;background:#fff}
-.offer img{width:100%;height:230px;object-fit:cover}
-.offer-body{padding:20px}
-.discount{display:inline-block;background:#fff0f0;color:#d44444;padding:6px 10px;border-radius:5px;font-size:12px;font-weight:800}
-.offer h3{font-size:23px;margin:14px 0 5px}
-.price{font-size:25px;font-weight:800;color:#246f9c}
-.results{display:grid;gap:12px;margin-top:25px}
-.flight{
- display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;
- gap:15px;padding:20px;border:1px solid #e8eef2;border-radius:12px;background:white
+
+.nav-links button:hover { color:#ffe1e1; }
+
+.login {
+  background:white;
+  color:#2679b8;
+  padding:13px 25px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.25s;
 }
-.flight strong{display:block;font-size:18px}
-.flight small{color:var(--muted)}
-.flight-price{font-size:22px;font-weight:800}
-.notice{margin-top:20px;padding:13px 16px;background:#fff8e9;color:#886c36;border-radius:8px;font-size:13px;line-height:1.5}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.about-grid img{width:100%;border-radius:14px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
-.contact-form{display:grid;gap:14px}
-.contact-form input,.contact-form textarea{width:100%;border:1px solid #e0eaf0;border-radius:9px;padding:14px;font:inherit}
-.contact-form textarea{min-height:130px;resize:vertical}
-footer{padding:35px 6%;background:#f3f8fb;color:#728b9b;text-align:center;font-size:13px}
-.hidden{display:none!important}
-@media(max-width:750px){
- header{padding:18px 5%}
- .hero{min-height:600px;padding:125px 7% 115px}
- .hero-content{grid-template-columns:1fr;gap:15px}
- .hero h1{font-size:68px}
- .hero-plane{max-width:330px;justify-self:center}
- .search-panel{margin:0 5%;padding:20px}
- .search-grid{grid-template-columns:1fr 1fr}
- .destinations{grid-template-columns:1fr}
- .offers{grid-template-columns:1fr}
- .about-grid,.contact-grid{grid-template-columns:1fr}
- .flight{grid-template-columns:1fr 1fr}
- .flight-price{font-size:19px}
+
+.login:hover { transform:translateY(-3px); }
+
+.menu-button {
+  display:none;
+  background:white;
+  color:#2679b8;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  font-size:22px;
 }
-@media(max-width:420px){
- .search-grid{grid-template-columns:1fr}
- .hero h1{font-size:58px}
- .section{padding:55px 6%}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:760px;
+  margin:105px auto 0;
+  text-align:center;
+  animation:heroEnter .9s ease both;
+}
+
+.eyebrow {
+  display:inline-block;
+  padding:8px 15px;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:22px;
+  background:rgba(255,255,255,.12);
+}
+
+.hero h1 {
+  font-size:clamp(36px,5.5vw,67px);
+  line-height:1.08;
+  letter-spacing:-2.8px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+.hero h1 span { color:#fff1f1; }
+
+.hero-subtitle {
+  margin:20px auto 25px;
+  max-width:510px;
+  font-size:15px;
+  line-height:1.8;
+  color:rgba(255,255,255,.93);
+}
+
+.red-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  padding:17px 27px;
+  background:var(--red);
+  color:white;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  box-shadow:0 10px 28px rgba(210,49,49,.24);
+  transition:.25s;
+}
+
+.red-button:hover {
+  transform:translateY(-4px);
+  background:#d92e36;
+  box-shadow:0 15px 32px rgba(210,49,49,.32);
+}
+
+.hero-note {
+  margin-top:17px;
+  font-size:10px;
+  color:rgba(255,255,255,.85);
+  letter-spacing:.5px;
+}
+
+.flights {
+  position:relative;
+  z-index:3;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:73px;
+}
+
+.flight-card {
+  position:relative;
+  background:white;
+  color:var(--ink);
+  border-radius:15px;
+  padding:19px 19px 17px;
+  min-height:112px;
+  transition:.3s;
+  box-shadow:0 10px 30px rgba(33,91,130,.09);
+}
+
+.flight-card:hover {
+  transform:translateY(-7px);
+  box-shadow:0 18px 35px rgba(33,91,130,.18);
+}
+
+.discount {
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:#ffeded;
+  color:#e33c42;
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:9px;
+  font-weight:800;
+}
+
+.flight-city {
+  font-size:15px;
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.flight-from {
+  font-size:10px;
+  color:#8b9aaa;
+}
+
+.flight-price {
+  font-size:23px;
+  font-weight:800;
+  margin-top:11px;
+  letter-spacing:-1px;
+}
+
+.flight-price small {
+  font-size:12px;
+  color:#75879a;
+}
+
+.section {
+  display:none;
+  padding:65px 4%;
+  min-height:600px;
+  animation:pageEnter .65s ease both;
+}
+
+.section.active { display:block; }
+
+.section-heading {
+  text-align:center;
+  margin-bottom:42px;
+}
+
+.section-heading .tag {
+  color:var(--red);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.section-heading h2 {
+  font-size:clamp(29px,4vw,43px);
+  letter-spacing:-1.5px;
+  margin-top:10px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+}
+
+.search-panel {
+  background:white;
+  padding:27px;
+  border-radius:20px;
+  box-shadow:0 12px 45px rgba(35,83,120,.07);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  max-width:1000px;
+  margin:auto;
+}
+
+.field label {
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  color:#8293a5;
+  margin-bottom:8px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.field input,.field select {
+  width:100%;
+  border:1px solid #e4ebf1;
+  background:#f8fafc;
+  border-radius:9px;
+  padding:14px;
+  color:var(--ink);
+  outline:none;
+}
+
+.field input:focus,.field select:focus {
+  border-color:#70b8ec;
+}
+
+.search-submit {
+  grid-column:1/-1;
+  width:100%;
+  margin-top:5px;
+}
+
+.results {
+  max-width:1000px;
+  margin:28px auto 0;
+  display:grid;
+  gap:12px;
+}
+
+.result-card {
+  background:white;
+  border-radius:15px;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  box-shadow:0 8px 25px rgba(35,83,120,.05);
+}
+
+.result-card h3 { font-size:16px; }
+.result-card p { color:var(--muted); font-size:11px; margin-top:5px; }
+.result-card strong { font-size:21px; }
+
+.offer-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.offer {
+  height:290px;
+  border-radius:19px;
+  overflow:hidden;
+  position:relative;
+  background-size:cover;
+  background-position:center;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:25px;
+  transition:.3s;
+}
+
+.offer:hover { transform:translateY(-5px); }
+
+.offer:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(7,28,48,.85),transparent 75%);
+}
+
+.offer-content { position:relative; z-index:1; }
+.offer-content span {
+  display:inline-block;
+  background:var(--red);
+  padding:6px 10px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+.offer h3 { font-size:27px; }
+.offer p { font-size:13px; margin-top:6px; }
+
+.about-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+
+.about-layout img {
+  width:100%;
+  height:360px;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+.about-text h3 {
+  font-size:30px;
+  line-height:1.2;
+  margin-bottom:18px;
+}
+
+.about-text p {
+  font-size:14px;
+  line-height:1.9;
+  color:var(--muted);
+  margin-bottom:15px;
+}
+
+.contact-box {
+  max-width:650px;
+  margin:auto;
+  background:white;
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 12px 45px rgba(35,83,120,.07);
+}
+
+.contact-box .field { margin-bottom:16px; }
+
+.footer {
+  padding:35px 5%;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:#8a9aab;
+  font-size:11px;
+  border-top:1px solid #e8eef4;
+}
+
+.footer-logo {
+  color:#287ebc;
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:2px;
+}
+
+.footer-logo span { color:var(--red); }
+
+/* Переходы между страницами */
+.transition-plane {
+  position:fixed;
+  z-index:100;
+  top:48%;
+  left:-130px;
+  font-size:55px;
+  opacity:0;
+  pointer-events:none;
+  transform:rotate(0deg);
+}
+
+body.changing .transition-plane {
+  animation:planeFly .8s ease-in-out;
+}
+
+body.changing:after {
+  content:"";
+  position:fixed;
+  z-index:90;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(120deg,rgba(99,177,232,.16),rgba(255,255,255,.8),rgba(99,177,232,.16));
+  animation:cloudPass .8s ease both;
+}
+
+@keyframes planeFly {
+  0% { left:-130px; opacity:0; transform:translateY(25px) rotate(-5deg); }
+  20% { opacity:1; }
+  80% { opacity:1; }
+  100% { left:110%; opacity:0; transform:translateY(-35px) rotate(-5deg); }
+}
+
+@keyframes cloudPass {
+  0% { opacity:0; transform:translateX(-100%); }
+  45% { opacity:1; }
+  100% { opacity:0; transform:translateX(100%); }
+}
+
+@keyframes pageEnter {
+  from { opacity:0; transform:translateY(22px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes heroEnter {
+  from { opacity:0; transform:translateY(25px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@media(max-width:850px) {
+  .flights { grid-template-columns:repeat(2,1fr); margin-top:48px; }
+  .hero { padding:25px 5%; }
+  .hero-content { margin-top:85px; }
+  .nav-links { gap:15px; }
+  .nav-links button { font-size:10px; }
+}
+
+@media(max-width:600px) {
+  .site { padding:10px; }
+  .hero { border-radius:19px; min-height:790px; padding:20px 17px; }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:58px;
+    left:0;
+    right:0;
+    background:white;
+    padding:18px;
+    border-radius:13px;
+    flex-direction:column;
+    align-items:stretch;
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+  }
+  .nav-links.open { display:flex; }
+  .nav-links button { color:#2478b7; padding:10px; text-align:left; }
+  .menu-button { display:block; }
+  .login { padding:12px 16px; }
+  .hero-content { margin-top:85px; }
+  .hero h1 { font-size:39px; letter-spacing:-1.8px; }
+  .hero-subtitle { font-size:13px; }
+  .flights { gap:9px; margin-top:48px; }
+  .flight-card { padding:15px 12px; min-height:105px; }
+  .flight-city { font-size:13px; }
+  .flight-price { font-size:19px; }
+  .discount { font-size:8px; top:8px; right:8px; }
+  .section { padding:48px 3%; }
+  .search-panel { grid-template-columns:1fr; padding:18px; }
+  .offer-grid { grid-template-columns:1fr; }
+  .offer { height:240px; }
+  .about-layout { grid-template-columns:1fr; }
+  .about-layout img { height:230px; }
+  .result-card { flex-wrap:wrap; }
+  .footer { flex-direction:column; }
 }
 </style>
 </head>
+
 <body>
+<div class="transition-plane">✈</div>
 
-<header>
- <div class="logo">SKYFL</div>
- <button class="menu-button" onclick="toggleMenu()" aria-label="Открыть меню">☰</button>
-</header>
+<div class="site">
 
-<nav class="menu" id="menu">
- <button class="close-menu" onclick="toggleMenu()">×</button>
- <a href="#" onclick="go('home')">Главная</a>
- <a href="#" onclick="go('search')">Поиск билетов</a>
- <a href="#" onclick="go('offers')">Спецпредложения</a>
- <a href="#" onclick="go('about')">О нас</a>
- <a href="#" onclick="go('contacts')">Контакты</a>
-</nav>
+<section class="hero" id="home">
+  <header class="nav">
+    <div class="logo" onclick="go('home')">SKYFL<span>↗</span></div>
 
-<main>
-<section class="page active" id="home">
- <div class="hero">
+    <nav class="nav-links" id="navLinks">
+      <button onclick="go('home')">ГЛАВНАЯ</button>
+      <button onclick="go('search')">ПОИСК БИЛЕТОВ</button>
+      <button onclick="go('offers')">ПРЕДЛОЖЕНИЯ</button>
+      <button onclick="go('about')">О НАС</button>
+    </nav>
+
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="login" onclick="go('contacts')">ВОЙТИ</button>
+      <button class="menu-button" onclick="toggleMenu()">☰</button>
+    </div>
+  </header>
+
   <div class="hero-content">
-   <div>
-    <div class="eyebrow">ТВОЁ ПУТЕШЕСТВИЕ НАЧИНАЕТСЯ ЗДЕСЬ</div>
-    <h1>SKYFL</h1>
-    <p>Открой мир — всего за пару нажатий.</p>
-   </div>
-   <svg class="hero-plane" viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Самолёт в небе">
-    <defs>
-     <linearGradient id="plane" x1="0" x2="0" y1="0" y2="1">
-      <stop stop-color="#fff"/><stop offset="1" stop-color="#a9c5d8"/>
-     </linearGradient>
-    </defs>
-    <g transform="translate(20 30) rotate(-8 300 170)">
-     <path d="M38 176 Q40 157 74 151 L516 122 Q549 124 558 143 Q552 160 518 165 L77 202 Q42 202 38 176Z" fill="url(#plane)" stroke="#8baec5" stroke-width="2"/>
-     <path d="M256 151 L339 32 Q350 19 369 25 L395 35 L341 158Z" fill="#d8e7f1" stroke="#8baec5" stroke-width="2"/>
-     <path d="M266 189 L365 294 Q377 308 394 296 L410 282 L347 182Z" fill="#b9d1e1" stroke="#8baec5" stroke-width="2"/>
-     <path d="M62 164 L18 104 Q10 91 24 88 L48 91 L109 158Z" fill="#dbeaf3" stroke="#8baec5" stroke-width="2"/>
-     <path d="M67 190 L22 245 Q13 259 29 260 L51 256 L113 192Z" fill="#b6cfdf" stroke="#8baec5" stroke-width="2"/>
-     <path d="M170 148 L195 148 L191 160 L169 161Z" fill="#478db9"/>
-     <path d="M215 145 L239 144 L236 157 L214 158Z" fill="#478db9"/>
-     <path d="M260 143 L284 142 L281 154 L259 155Z" fill="#478db9"/>
-     <path d="M305 140 L329 139 L326 151 L304 152Z" fill="#478db9"/>
-     <path d="M350 137 L374 136 L371 148 L349 149Z" fill="#478db9"/>
-     <path d="M395 134 L419 133 L416 145 L394 146Z" fill="#478db9"/>
-     <path d="M440 131 L464 130 L461 142 L439 143Z" fill="#478db9"/>
-    </g>
-   </svg>
+    <div class="eyebrow">ТВОЁ СЛЕДУЮЩЕЕ ПУТЕШЕСТВИЕ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+    <h1>ПОЙМАЕМ БИЛЕТ,<br>ПОКА ОН <span>НЕ ПОДОРОЖАЛ</span></h1>
+    <p class="hero-subtitle">
+      Открой мир — всего за пару нажатий.
+      Находи интересные направления и выбирай путешествие своей мечты.
+    </p>
+    <button class="red-button" onclick="go('search')">
+      ПОЙМАТЬ ЦЕНУ <span>→</span>
+    </button>
+    <div class="hero-note">Мир ближе, чем кажется. Начни своё путешествие.</div>
   </div>
-  <div class="hero-bottom"></div>
- </div>
 
- <div class="search-panel">
-  <div class="eyebrow">НАЙДИ СВОЙ РЕЙС</div>
-  <div class="search-grid">
-   <div class="field"><label>Откуда</label><input id="from" placeholder="Например, Москва"></div>
-   <div class="field"><label>Куда</label><input id="to" placeholder="Например, Стамбул"></div>
-   <div class="field"><label>Дата вылета</label><input type="date" id="date"></div>
-   <div class="field"><label>Дата возвращения</label><input type="date" id="returnDate"></div>
-   <div class="field"><label>Пассажиры</label><select id="people"><option>1 пассажир</option><option>2 пассажира</option><option>3 пассажира</option><option>4 пассажира</option></select></div>
-   <div class="field"><label>Класс обслуживания</label><select id="class"><option>Эконом</option><option>Комфорт</option><option>Бизнес</option></select></div>
+  <div class="flights">
+    <div class="flight-card" onclick="quickSearch('Стамбул')">
+      <div class="discount">−25%</div>
+      <div class="flight-city">Стамбул</div>
+      <div class="flight-from">Москва · В одну сторону</div>
+      <div class="flight-price">14 200 <small>₽</small></div>
+    </div>
+    <div class="flight-card" onclick="quickSearch('Дубай')">
+      <div class="discount">−18%</div>
+      <div class="flight-city">Дубай</div>
+      <div class="flight-from">Москва · В одну сторону</div>
+      <div class="flight-price">19 800 <small>₽</small></div>
+    </div>
+    <div class="flight-card" onclick="quickSearch('Бангкок')">
+      <div class="discount">−30%</div>
+      <div class="flight-city">Бангкок</div>
+      <div class="flight-from">Москва · В одну сторону</div>
+      <div class="flight-price">31 400 <small>₽</small></div>
+    </div>
+    <div class="flight-card" onclick="quickSearch('Тбилиси')">
+      <div class="discount">−15%</div>
+      <div class="flight-city">Тбилиси</div>
+      <div class="flight-from">Москва · В одну сторону</div>
+      <div class="flight-price">9 900 <small>₽</small></div>
+    </div>
   </div>
-  <div class="search-actions"><button class="red-button" onclick="searchFlights()">Найти билеты →</button></div>
- </div>
-
- <div class="section">
-  <div class="eyebrow">ВДОХНОВЛЯЙСЯ ПУТЕШЕСТВИЯМИ</div>
-  <h2>Куда отправимся?</h2>
-  <p class="lead">Несколько идей для твоего следующего путешествия.</p>
-  <div class="destinations">
-   <article class="destination">
-    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="Париж">
-    <div class="destination-info"><h3>Париж</h3><p>Франция · Город романтики</p></div>
-   </article>
-   <article class="destination">
-    <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800" alt="Лондон">
-    <div class="destination-info"><h3>Лондон</h3><p>Великобритания · История и стиль</p></div>
-   </article>
-   <article class="destination">
-    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800" alt="Греция">
-    <div class="destination-info"><h3>Санторини</h3><p>Греция · Море и солнце</p></div>
-   </article>
-  </div>
- </div>
 </section>
 
-<section class="page" id="search">
- <div class="page-heading">
-  <div class="eyebrow">ТВОЙ СЛЕДУЮЩИЙ МАРШРУТ</div>
-  <h1>Поиск билетов</h1>
-  <p class="lead">Выбери направление — мы покажем варианты.</p>
- </div>
- <div class="section">
-  <div class="search-panel" style="margin:0">
-   <div class="search-grid">
-    <div class="field"><label>Откуда</label><input id="from2" placeholder="Москва"></div>
-    <div class="field"><label>Куда</label><input id="to2" placeholder="Стамбул"></div>
-    <div class="field"><label>Дата вылета</label><input type="date" id="date2"></div>
-    <div class="field"><label>Дата возвращения</label><input type="date" id="return2"></div>
-    <div class="field"><label>Пассажиры</label><select id="people2"><option>1 пассажир</option><option>2 пассажира</option><option>3 пассажира</option><option>4 пассажира</option></select></div>
-    <div class="field"><label>Класс</label><select id="class2"><option>Эконом</option><option>Комфорт</option><option>Бизнес</option></select></div>
-   </div>
-   <div class="search-actions"><button class="red-button" onclick="searchFlights(true)">Найти билеты →</button></div>
+<section class="section" id="search">
+  <div class="section-heading">
+    <div class="tag">ТВОЙ МАРШРУТ</div>
+    <h2>Найди свой билет</h2>
+    <p>Выбери направление и посмотри доступные демонстрационные рейсы.</p>
   </div>
-  <div id="results"></div>
- </div>
+
+  <div class="search-panel">
+    <div class="field">
+      <label>Откуда</label>
+      <input id="from" value="Москва">
+    </div>
+    <div class="field">
+      <label>Куда</label>
+      <input id="to" placeholder="Город назначения">
+    </div>
+    <div class="field">
+      <label>Вылет</label>
+      <input id="departure" type="date">
+    </div>
+    <div class="field">
+      <label>Обратно</label>
+      <input id="returnDate" type="date">
+    </div>
+    <div class="field">
+      <label>Пассажиры</label>
+      <select id="passengers">
+        <option>1 пассажир</option>
+        <option>2 пассажира</option>
+        <option>3 пассажира</option>
+        <option>4 пассажира</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Класс</label>
+      <select id="class">
+        <option>Эконом</option>
+        <option>Комфорт</option>
+        <option>Бизнес</option>
+      </select>
+    </div>
+    <button class="red-button search-submit" onclick="searchFlights()">НАЙТИ БИЛЕТЫ →</button>
+  </div>
+  <div class="results" id="results"></div>
 </section>
 
-<section class="page" id="offers">
- <div class="page-heading">
-  <div class="eyebrow">ВРЕМЯ ОТКРЫВАТЬ НОВОЕ</div>
-  <h1>Спецпредложения</h1>
-  <p class="lead">Направления, которые могут вдохновить на поездку.</p>
- </div>
- <div class="section">
-  <div class="offers">
-   <article class="offer">
-    <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=900" alt="Париж">
-    <div class="offer-body"><span class="discount">−15% · ДЕМО</span><h3>Москва — Париж</h3><p class="lead">Небольшое путешествие в город искусства.</p><div class="price">от 18 900 ₽</div></div>
-   </article>
-   <article class="offer">
-    <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=900" alt="Стамбул">
-    <div class="offer-body"><span class="discount">−10% · ДЕМО</span><h3>Москва — Стамбул</h3><p class="lead">Город, в котором встречаются культуры.</p><div class="price">от 12 500 ₽</div></div>
-   </article>
-   <article class="offer">
-    <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=900" alt="Путешествие">
-    <div class="offer-body"><span class="discount">−20% · ДЕМО</span><h3>Путешествие в Европу</h3><p class="lead">Найди новый город для знакомства.</p><div class="price">от 21 000 ₽</div></div>
-   </article>
-   <article class="offer">
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="Горы">
-    <div class="offer-body"><span class="discount">−12% · ДЕМО</span><h3>Отдых на природе</h3><p class="lead">Смени привычный ритм и вдохни глубже.</p><div class="price">от 15 700 ₽</div></div>
-   </article>
+<section class="section" id="offers">
+  <div class="section-heading">
+    <div class="tag">ВЫГОДНЫЕ НАПРАВЛЕНИЯ</div>
+    <h2>Особенные предложения</h2>
+    <p>Несколько идей для твоего следующего путешествия.</p>
   </div>
-  <div class="notice">Все цены и скидки на этой странице вымышлены и предназначены только для демонстрации интерфейса.</div>
- </div>
+
+  <div class="offer-grid">
+    <div class="offer" style="background-image:url('https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=85')">
+      <div class="offer-content">
+        <span>СПЕЦПРЕДЛОЖЕНИЕ</span>
+        <h3>Стамбул</h3>
+        <p>Билеты от 14 200 ₽</p>
+      </div>
+    </div>
+    <div class="offer" style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=85')">
+      <div class="offer-content">
+        <span>ВЫГОДНАЯ ЦЕНА</span>
+        <h3>Дубай</h3>
+        <p>Билеты от 19 800 ₽</p>
+      </div>
+    </div>
+    <div class="offer" style="background-image:url('https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1000&q=85')">
+      <div class="offer-content">
+        <span>ТВОЁ ПРИКЛЮЧЕНИЕ</span>
+        <h3>Бангкок</h3>
+        <p>Билеты от 31 400 ₽</p>
+      </div>
+    </div>
+    <div class="offer" style="background-image:url('https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1000&q=85')">
+      <div class="offer-content">
+        <span>НЕ УПУСТИ</span>
+        <h3>Тбилиси</h3>
+        <p>Билеты от 9 900 ₽</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="page" id="about">
- <div class="page-heading">
-  <div class="eyebrow">ОТКРЫВАЙ БОЛЬШЕ</div>
-  <h1>О SKYFL</h1>
-  <p class="lead">Мир становится ближе, когда путешествовать просто.</p>
- </div>
- <div class="section about-grid">
-  <div>
-   <div class="eyebrow">НАША ИДЕЯ</div>
-   <h2>Путешествие начинается с мечты.</h2>
-   <p class="lead">SKYFL — демонстрационный проект сервиса поиска авиабилетов. Мы хотим показать, каким может быть удобный и приятный способ планировать путешествия.</p>
-   <p class="lead">Здесь можно познакомиться с интерфейсом поиска, посмотреть примеры направлений и представить своё следующее приключение.</p>
+<section class="section" id="about">
+  <div class="section-heading">
+    <div class="tag">НАША ИДЕЯ</div>
+    <h2>Путешествия должны быть проще</h2>
   </div>
-  <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900" alt="Крыло самолёта в небе">
- </div>
+  <div class="about-layout">
+    <img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1200&q=85" alt="Самолёт в небе">
+    <div class="about-text">
+      <h3>Мир не должен ждать идеального момента.</h3>
+      <p>SKYFL — концепция удобного сервиса поиска авиабилетов. Мы хотим сделать выбор направления простым, понятным и приятным.</p>
+      <p>Выбирай город, представляй своё путешествие и открывай новые места.</p>
+      <button class="red-button" onclick="go('search')">НАЙТИ НАПРАВЛЕНИЕ →</button>
+    </div>
+  </div>
 </section>
 
-<section class="page" id="contacts">
- <div class="page-heading">
-  <div class="eyebrow">МЫ НА СВЯЗИ</div>
-  <h1>Контакты</h1>
-  <p class="lead">Есть вопрос или идея? Напиши нам.</p>
- </div>
- <div class="section contact-grid">
-  <div>
-   <h2>Давай знакомиться.</h2>
-   <p class="lead">Оставь сообщение через форму — это демонстрационный интерфейс, отправка пока не подключена.</p>
+<section class="section" id="contacts">
+  <div class="section-heading">
+    <div class="tag">МЫ НА СВЯЗИ</div>
+    <h2>Есть вопросы?</h2>
+    <p>Оставь сообщение в демонстрационной форме.</p>
   </div>
-  <form class="contact-form" onsubmit="sendMessage(event)">
-   <input required placeholder="Твоё имя">
-   <input required type="email" placeholder="Электронная почта">
-   <textarea required placeholder="Твоё сообщение"></textarea>
-   <button class="red-button">Отправить сообщение</button>
-   <p id="formMessage" class="lead"></p>
-  </form>
- </div>
+  <div class="contact-box">
+    <div class="field">
+      <label>Твоё имя</label>
+      <input id="contactName" placeholder="Как к тебе обращаться?">
+    </div>
+    <div class="field">
+      <label>Электронная почта</label>
+      <input id="contactEmail" type="email" placeholder="example@mail.com">
+    </div>
+    <div class="field">
+      <label>Сообщение</label>
+      <input id="contactMessage" placeholder="Напиши свой вопрос">
+    </div>
+    <button class="red-button" style="width:100%" onclick="sendMessage()">ОТПРАВИТЬ →</button>
+    <p id="contactStatus" style="font-size:12px;color:#75879a;margin-top:15px;text-align:center"></p>
+  </div>
 </section>
-</main>
 
-<footer>© 2026 SKYFL · Демонстрационный проект. Не является сервисом продажи авиабилетов.</footer>
+<footer class="footer">
+  <div class="footer-logo">SKYFL<span>↗</span></div>
+  <div>Открой мир — всего за пару нажатий.</div>
+  <div>Демонстрационный проект · Не продажа реальных билетов</div>
+</footer>
+
+</div>
 
 <script>
-function toggleMenu(){
- document.getElementById('menu').classList.toggle('open');
+const pages = ['home','search','offers','about','contacts'];
+
+function go(page) {
+  if (!pages.includes(page)) return;
+
+  document.body.classList.remove('changing');
+  void document.body.offsetWidth;
+  document.body.classList.add('changing');
+
+  setTimeout(() => {
+    pages.forEach(id => {
+      const element = document.getElementById(id);
+      if (element) {
+        if (id === 'home') {
+          element.style.display = id === page ? 'block' : 'none';
+        } else {
+          element.classList.toggle('active', id === page);
+        }
+      }
+    });
+
+    document.getElementById('navLinks').classList.remove('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+  },300);
+
+  setTimeout(() => {
+    document.body.classList.remove('changing');
+  },900);
 }
-function go(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.getElementById('menu').classList.remove('open');
- window.scrollTo({top:0,behavior:'smooth'});
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
 }
-function searchFlights(second=false){
- const from=document.getElementById(second?'from2':'from').value.trim();
- const to=document.getElementById(second?'to2':'to').value.trim();
- const date=document.getElementById(second?'date2':'date').value;
- const ret=document.getElementById(second?'return2':'returnDate').value;
- const people=document.getElementById(second?'people2':'people').value;
- const cls=document.getElementById(second?'class2':'class').value;
- if(!from||!to){alert('Укажи город отправления и прибытия.');return}
- if(from.toLowerCase()===to.toLowerCase()){alert('Города отправления и прибытия должны отличаться.');return}
- if(date&&ret&&ret<date){alert('Дата возвращения не может быть раньше даты вылета.');return}
- if(!second){
-  document.getElementById('from2').value=from;
-  document.getElementById('to2').value=to;
-  document.getElementById('date2').value=date;
-  document.getElementById('return2').value=ret;
-  document.getElementById('people2').value=people;
-  document.getElementById('class2').value=cls;
+
+function quickSearch(city) {
+  document.getElementById('to').value = city;
   go('search');
- }
- const prices=[12900,15400,18700];
- const airlines=['Sky Express','Blue Air','North Wings'];
- document.getElementById('results').innerHTML=
- '<div class="notice">Демонстрационные результаты для маршрута '+escapeText(from)+' — '+escapeText(to)+'. Это не реальные рейсы и цены.</div><div class="results">'+prices.map((price,i)=>'<div class="flight"><div><strong>'+['08:30','13:15','19:40'][i]+'</strong><small>'+escapeText(from)+'</small></div><div><strong>'+['12:10','17:00','23:20'][i]+'</strong><small>'+escapeText(to)+'</small></div><div><strong>'+airlines[i]+'</strong><small>'+cls+' · '+people+'</small></div><div class="flight-price">'+(price+(cls==='Бизнес'?25000:cls==='Комфорт'?7000:0)).toLocaleString('ru-RU')+' ₽</div></div>').join('')+'</div>';
+  setTimeout(searchFlights,350);
 }
-function escapeText(value){
- return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function searchFlights() {
+  const from = document.getElementById('from').value.trim();
+  const to = document.getElementById('to').value.trim();
+  const date = document.getElementById('departure').value;
+  const passengers = document.getElementById('passengers').value;
+  const service = document.getElementById('class').value;
+  const results = document.getElementById('results');
+
+  if (!from || !to) {
+    results.innerHTML = '<p style="color:#e04444;text-align:center">Укажи город отправления и назначения.</p>';
+    return;
+  }
+
+  const destinations = {
+    'Стамбул':'14 200',
+    'Дубай':'19 800',
+    'Бангкок':'31 400',
+    'Тбилиси':'9 900'
+  };
+
+  const price = destinations[to] || '16 500';
+  const dateText = date ? new Date(date+'T12:00:00').toLocaleDateString('ru-RU') : 'Дата не выбрана';
+
+  results.innerHTML = `
+    <div class="result-card">
+      <div>
+        <h3>${from} → ${to}</h3>
+        <p>SKYFL AIR · ${dateText} · ${passengers} · ${service}</p>
+        <p>Демонстрационный рейс · В одну сторону</p>
+      </div>
+      <div>
+        <strong>${price} ₽</strong>
+        <p style="color:#e04444">Демо-цена</p>
+      </div>
+    </div>
+    <div class="result-card">
+      <div>
+        <h3>${from} → ${to}</h3>
+        <p>SKYFL EXPRESS · ${dateText} · ${passengers} · ${service}</p>
+        <p>Демонстрационный рейс · Другой вариант</p>
+      </div>
+      <div>
+        <strong>${Number(price.replace(' ','').replace(' ','')*1+2300).toLocaleString('ru-RU')} ₽</strong>
+        <p style="color:#e04444">Демо-цена</p>
+      </div>
+    </div>
+    <p style="font-size:11px;color:#8a9aaa;text-align:center;margin-top:8px">
+      Это демонстрационные предложения. Реальное бронирование недоступно.
+    </p>
+  `;
 }
-function sendMessage(event){
- event.preventDefault();
- document.getElementById('formMessage').textContent='Спасибо! Это демонстрационная форма — сообщение не отправлено.';
- event.target.reset();
+
+function sendMessage() {
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const message = document.getElementById('contactMessage').value.trim();
+  const status = document.getElementById('contactStatus');
+
+  if (!name || !email || !message) {
+    status.textContent = 'Заполни все поля.';
+    status.style.color = '#e04444';
+    return;
+  }
+
+  status.textContent = 'Демо-форма работает, но сообщение никуда не отправляется.';
+  status.style.color = '#23885b';
 }
+
+go('home');
 </script>
 </body>
 </html>
